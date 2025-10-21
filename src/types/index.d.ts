@@ -1,4 +1,4 @@
-export interface IFavouritesItem {
+export interface IProductItem {
   id: number;
   name: string;
   description: string;
@@ -6,3 +6,5 @@ export interface IFavouritesItem {
   discountPrice: string;
   category: string;
 }
+
+export type CategoryType = "coffee" | "tea" | "dessert";

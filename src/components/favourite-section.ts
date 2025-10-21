@@ -1,7 +1,7 @@
 import { API_URL } from "../lib/constants";
-import type { IFavouritesItem } from "../types";
+import type { IProductItem } from "../types";
 
-function fetchFavourites(): Promise<IFavouritesItem[]> {
+function fetchFavourites(): Promise<IProductItem[]> {
   return fetch(`${API_URL}/products/favorites`)
     .then((res) => {
       if (!res.ok) {
@@ -10,7 +10,7 @@ function fetchFavourites(): Promise<IFavouritesItem[]> {
       return res.json();
     })
     .then(({ data }) => {
-      return data as IFavouritesItem[];
+      return data as IProductItem[];
     })
     .catch((error) => {
       console.error("Error fetching favourites:", error);
