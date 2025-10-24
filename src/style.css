@@ -1075,3 +1075,142 @@ footer {
     gap: 8px;
   }
 }
+
+.register_form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.register .container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.register_title {
+  text-align: center;
+}
+
+.register_field-row-1 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.register_field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.register_input {
+  padding: 16px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background-color: transparent;
+  accent-color: var(--border-dark);
+}
+
+/* Number input scroll (spinner) ni o'chirish */
+.register_input[type="number"]::-webkit-inner-spin-button,
+.register_input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.register_input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.register_input::placeholder {
+  color: #a1a8b3;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.register_field-row-2 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.register_button {
+  width: fit-content;
+  align-self: center;
+  padding: 10px 53px;
+  border-radius: 100px;
+  border: 1px solid var(--border-dark);
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.register_select {
+  color: #a1a8b3;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  padding-right: 12px;
+  transition: color 0.3s ease;
+}
+
+.register_select:focus {
+  color: var(--text-dark);
+  border-color: var(--color-accent);
+}
+
+.register_select:valid {
+  color: var(--text-dark);
+}
+
+.register_select option:first-child {
+  color: #a1a8b3;
+}
+
+.register_select option:not(:first-child) {
+  color: var(--text-dark);
+}
+
+.register_option {
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  font-style: normal;
+  color: var(--text-dark);
+}
+
+option:hover {
+  background-color: var(--bg-container);
+}
+
+/* Error styles */
+.input-error {
+  border-color: #dc2626 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 17.5C14.1421 17.5 17.5 14.1421 17.5 10C17.5 5.85786 14.1421 2.5 10 2.5C5.85786 2.5 2.5 5.85786 2.5 10C2.5 14.1421 5.85786 17.5 10 17.5Z' stroke='%23DC2626' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 6.66666V10' stroke='%23DC2626' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 13.3333H10.0083' stroke='%23DC2626' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px 20px;
+  padding-right: 40px;
+}
+
+.error-message {
+  display: none;
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  font-family: var(--font-family);
+}
+
+.error-message.visible {
+  display: block;
+}
+
+.register_field {
+  position: relative;
+}
