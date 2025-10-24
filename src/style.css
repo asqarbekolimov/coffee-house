@@ -1240,6 +1240,7 @@ option:hover {
 }
 
 .login_group {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 4px;
