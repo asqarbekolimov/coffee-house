@@ -1104,7 +1104,8 @@ footer {
   gap: 4px;
 }
 
-.register_input {
+.register_input,
+.login_input {
   padding: 16px 12px;
   border: 1px solid var(--border-light);
   border-radius: 12px;
@@ -1124,7 +1125,8 @@ footer {
   appearance: textfield;
 }
 
-.register_input::placeholder {
+.register_input::placeholder,
+.login_input::placeholder {
   color: #a1a8b3;
   font-size: 16px;
   font-style: normal;
@@ -1139,7 +1141,8 @@ footer {
   gap: 24px;
 }
 
-.register_button {
+.register_button,
+.login_btn {
   width: fit-content;
   align-self: center;
   padding: 10px 53px;
@@ -1213,4 +1216,29 @@ option:hover {
 
 .register_field {
   position: relative;
+}
+
+.login .container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.login_title {
+  text-align: center;
+}
+
+.login_form {
+  max-width: 400px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.login_group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
