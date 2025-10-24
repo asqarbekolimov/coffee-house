@@ -1203,6 +1203,8 @@ option:hover {
 }
 
 .error-message {
+  position: absolute;
+  bottom: -18px;
   display: none;
   color: #dc2626;
   font-size: 12px;
