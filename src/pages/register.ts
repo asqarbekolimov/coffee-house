@@ -1,6 +1,14 @@
 import "../style.css";
 import { headerElement } from "../components/header";
 import { footerElement } from "../components/footer";
+import type { IRegisterFormData } from "../types";
+import { API_URL } from "../lib/constants";
+
+interface ApiErrorResponse {
+  message: string | string[];
+  error?: string;
+  statusCode?: number;
+}
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
  <header></header>
@@ -22,16 +30,16 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
             <span class="error-message"></span>
           </div>
           <div class="register_field">
-            <label class="register_label body-medium" for="confirm-password">Confirm Password</label>
-            <input class="register_input" type="password" placeholder="Placeholder" id="confirm-password" name="confirm-password" required />
+            <label class="register_label body-medium" for="confirmPassword">Confirm Password</label>
+            <input class="register_input" type="password" placeholder="Placeholder" id="confirmPassword" name="confirmPassword" required />
             <span class="error-message"></span>
           </div>
         </div>
 
         <div class="register_field-row-2">
           <div class="register_field">
-            <label class="register_label body-medium" for="city-list">City</label>
-            <select class="register_input register_select" name="city-list" id="city-list" required>
+            <label class="register_label body-medium" for="city">City</label>
+            <select class="register_input register_select" name="city" id="city" required>
               <option class="body-medium register_option" value="">Select a city</option>
               <option class="body-medium register_option" value="new-york">New York</option>
               <option class="body-medium register_option" value="los-angeles">Los Angeles</option>
@@ -41,21 +49,21 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
           </div>
           <div class="register_field">
             <label class="register_label body-medium" for="street">Street</label>
-            <select class="register_input register_select" name="street-type" id="street-type" required disabled>
+            <select class="register_input register_select" name="street" id="street" required disabled>
               <option class="body-medium register_option" value="">Select a street</option>
             </select>
             <span class="error-message"></span>
           </div>
           <div class="register_field">
-            <label class="register_label body-medium" for="house-number">House number</label>
-            <input class="register_input" type="number" placeholder="Placeholder" id="house-number" name="house-number" required />
+            <label class="register_label body-medium" for="houseNumber">House number</label>
+            <input class="register_input" type="number" placeholder="Placeholder" id="houseNumber" name="houseNumber" min="2" step="1" />
             <span class="error-message"></span>
           </div>
           <div class="register_field-pay">
             <div class="register_label body-medium">Pay by</div>
-            <input class="register_input" type="radio" placeholder="Placeholder" id="payment-method-cash" name="payment-method" value="cash" checked />
+            <input class="register_input" type="radio" placeholder="Placeholder" id="payment-method-cash" name="paymentMethod" value="cash" checked />
             <label class="register_label body-medium" for="payment-method-cash">Cash</label>
-            <input class="register_input" type="radio" placeholder="Placeholder" id="payment-method-card" name="payment-method" value="card" />
+            <input class="register_input" type="radio" placeholder="Placeholder" id="payment-method-card" name="paymentMethod" value="card" />
             <label class="register_label body-medium" for="payment-method-card">Card</label>
           </div>
         </div>
@@ -127,11 +135,13 @@ const form = document.querySelector<HTMLFormElement>(".register_form");
 const loginInput = document.querySelector<HTMLInputElement>("#login");
 const passwordInput = document.querySelector<HTMLInputElement>("#password");
 const confirmPasswordInput =
-  document.querySelector<HTMLInputElement>("#confirm-password");
-const citySelect = document.querySelector<HTMLSelectElement>("#city-list");
-const streetSelect = document.querySelector<HTMLSelectElement>("#street-type");
+  document.querySelector<HTMLInputElement>("#confirmPassword");
+const citySelect = document.querySelector<HTMLSelectElement>("#city");
+const streetSelect = document.querySelector<HTMLSelectElement>("#street");
 const houseNumberInput =
-  document.querySelector<HTMLInputElement>("#house-number");
+  document.querySelector<HTMLInputElement>("#houseNumber");
+const registerButton =
+  document.querySelector<HTMLButtonElement>(".register_button");
 
 function showError(
   input: HTMLInputElement | HTMLSelectElement,
@@ -202,7 +212,7 @@ if (citySelect && streetSelect) {
     streetSelect.disabled = !selectedCity;
     streetSelect.innerHTML = '<option value="">Select a street</option>';
 
-    if (selectedCity && streetsData[selectedCity]) {
+    if (selectedCity.length > 0 && streetsData[selectedCity] !== undefined) {
       streetsData[selectedCity].forEach((street) => {
         const option = document.createElement("option");
         option.value = street.toLowerCase().replace(/\s+/g, "-");
@@ -218,7 +228,7 @@ if (citySelect && streetSelect) {
 if (loginInput) {
   loginInput.addEventListener("blur", () => {
     const error = validateLogin(loginInput.value);
-    if (error) showError(loginInput, error);
+    if (error !== null && error.length > 0) showError(loginInput, error);
   });
   loginInput.addEventListener("focus", () => clearError(loginInput));
 }
@@ -226,7 +236,7 @@ if (loginInput) {
 if (passwordInput) {
   passwordInput.addEventListener("blur", () => {
     const error = validatePassword(passwordInput.value);
-    if (error) showError(passwordInput, error);
+    if (error !== null && error.length > 0) showError(passwordInput, error);
   });
   passwordInput.addEventListener("focus", () => clearError(passwordInput));
 }
@@ -237,7 +247,8 @@ if (confirmPasswordInput && passwordInput) {
       passwordInput.value,
       confirmPasswordInput.value
     );
-    if (error) showError(confirmPasswordInput, error);
+    if (error !== null && error.length > 0)
+      showError(confirmPasswordInput, error);
   });
   confirmPasswordInput.addEventListener("focus", () =>
     clearError(confirmPasswordInput)
@@ -247,7 +258,7 @@ if (confirmPasswordInput && passwordInput) {
 if (citySelect) {
   citySelect.addEventListener("blur", () => {
     const error = validateCity(citySelect.value);
-    if (error) showError(citySelect, error);
+    if (error !== null && error.length > 0) showError(citySelect, error);
   });
   citySelect.addEventListener("focus", () => clearError(citySelect));
 }
@@ -255,7 +266,7 @@ if (citySelect) {
 if (streetSelect) {
   streetSelect.addEventListener("blur", () => {
     const error = validateStreet(streetSelect.value);
-    if (error) showError(streetSelect, error);
+    if (error !== null && error.length > 0) showError(streetSelect, error);
   });
   streetSelect.addEventListener("focus", () => clearError(streetSelect));
 }
@@ -263,13 +274,105 @@ if (streetSelect) {
 if (houseNumberInput) {
   houseNumberInput.addEventListener("blur", () => {
     const error = validateHouseNumber(houseNumberInput.value);
-    if (error) showError(houseNumberInput, error);
+    if (error !== null && error.length > 0) showError(houseNumberInput, error);
   });
   houseNumberInput.addEventListener("focus", () =>
     clearError(houseNumberInput)
   );
 }
 
+async function submitForm(data: IRegisterFormData): Promise<void> {
+  if (registerButton) {
+    registerButton.disabled = true;
+    registerButton.textContent = "Loading...";
+  }
+
+  try {
+    const response = await fetch(`${API_URL}/auth/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        login: data.login,
+        password: data.password,
+        confirmPassword: data.password,
+        city: data.city,
+        street: data.street,
+        houseNumber: Number(data.houseNumber),
+        paymentMethod: data.paymentMethod,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = (await response.json()) as ApiErrorResponse;
+      console.log(errorData);
+      alert(errorData.error);
+
+      if (Array.isArray(errorData.message)) {
+        errorData.message.forEach((errorMsg: string) => {
+          if (errorMsg.toLowerCase().includes("housenumber")) {
+            const houseNumberInput = document.getElementById(
+              "houseNumber"
+            ) as HTMLInputElement | null;
+            if (houseNumberInput !== null) {
+              showError(houseNumberInput, errorMsg);
+            }
+          } else if (errorMsg.toLowerCase().includes("login")) {
+            const loginInput = document.getElementById(
+              "login"
+            ) as HTMLInputElement | null;
+            if (loginInput !== null) {
+              showError(loginInput, errorMsg);
+            }
+          } else if (errorMsg.toLowerCase().includes("password")) {
+            const passwordInput = document.getElementById(
+              "password"
+            ) as HTMLInputElement | null;
+            if (passwordInput !== null) {
+              showError(passwordInput, errorMsg);
+            }
+          } else if (errorMsg.toLowerCase().includes("city")) {
+            const cityInput = document.getElementById(
+              "city"
+            ) as HTMLSelectElement | null;
+            if (cityInput !== null) {
+              showError(cityInput, errorMsg);
+            }
+          } else if (errorMsg.toLowerCase().includes("street")) {
+            const streetInput = document.getElementById(
+              "street"
+            ) as HTMLSelectElement | null;
+            if (streetInput !== null) {
+              showError(streetInput, errorMsg);
+            }
+          }
+        });
+      } else {
+        console.error("Registration failed:", errorData);
+      }
+
+      // Re-enable submit button on error
+      if (registerButton) {
+        registerButton.disabled = false;
+        registerButton.textContent = "Registration";
+      }
+      return;
+    }
+
+    const result = (await response.json()) as { message: string };
+    console.log("Registration successful:", result);
+    window.location.href = "/login";
+  } catch (error) {
+    console.error("Registration failed:", error);
+
+    // Re-enable submit button on error
+    if (registerButton) {
+      registerButton.disabled = false;
+      registerButton.textContent = "Registration";
+    }
+  }
+}
 if (form) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -278,7 +381,7 @@ if (form) {
 
     if (loginInput) {
       const error = validateLogin(loginInput.value);
-      if (error) {
+      if (error !== null && error.length > 0) {
         showError(loginInput, error);
         isValid = false;
       }
@@ -286,7 +389,7 @@ if (form) {
 
     if (passwordInput) {
       const error = validatePassword(passwordInput.value);
-      if (error) {
+      if (error !== null && error.length > 0) {
         showError(passwordInput, error);
         isValid = false;
       }
@@ -297,7 +400,7 @@ if (form) {
         passwordInput.value,
         confirmPasswordInput.value
       );
-      if (error) {
+      if (error !== null && error.length > 0) {
         showError(confirmPasswordInput, error);
         isValid = false;
       }
@@ -305,7 +408,7 @@ if (form) {
 
     if (citySelect) {
       const error = validateCity(citySelect.value);
-      if (error) {
+      if (error !== null && error.length > 0) {
         showError(citySelect, error);
         isValid = false;
       }
@@ -313,7 +416,7 @@ if (form) {
 
     if (streetSelect) {
       const error = validateStreet(streetSelect.value);
-      if (error) {
+      if (error !== null && error.length > 0) {
         showError(streetSelect, error);
         isValid = false;
       }
@@ -321,7 +424,7 @@ if (form) {
 
     if (houseNumberInput) {
       const error = validateHouseNumber(houseNumberInput.value);
-      if (error) {
+      if (error !== null && error.length > 0) {
         showError(houseNumberInput, error);
         isValid = false;
       }
@@ -329,9 +432,11 @@ if (form) {
 
     if (isValid) {
       const formData = new FormData(form);
-      const data = Object.fromEntries(formData.entries());
-      console.log("Form submitted successfully:", data);
-      alert("Registration successful!");
+      const data = Object.fromEntries(
+        formData.entries()
+      ) as unknown as IRegisterFormData;
+      void submitForm(data);
+
       form.reset();
       if (streetSelect) {
         streetSelect.disabled = true;

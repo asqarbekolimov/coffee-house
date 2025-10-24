@@ -8,3 +8,13 @@ export interface IProductItem {
 }
 
 export type CategoryType = "coffee" | "tea" | "dessert";
+
+export interface IRegisterFormData {
+  city: string;
+  confirmPassword: string;
+  houseNumber: number;
+  login: string;
+  password: string;
+  paymentMethod: "cash" | "card";
+  street: string;
+}

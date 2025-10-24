@@ -1150,6 +1150,14 @@ footer {
   border: 1px solid var(--border-dark);
   cursor: pointer;
   background-color: transparent;
+  transition: opacity 0.3s ease, cursor 0.3s ease;
+}
+
+.register_button:disabled,
+.login_btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #999;
 }
 
 .register_select {
