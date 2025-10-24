@@ -87,7 +87,7 @@ function validatePassword(value: string): string | null {
 if (loginInput) {
   loginInput.addEventListener("blur", () => {
     const error = validateLogin(loginInput.value);
-    if (error) showError(loginInput, error);
+    if (error!) showError(loginInput, error);
   });
   loginInput.addEventListener("focus", () => clearError(loginInput));
 }
@@ -95,7 +95,7 @@ if (loginInput) {
 if (passwordInput) {
   passwordInput.addEventListener("blur", () => {
     const error = validatePassword(passwordInput.value);
-    if (error) showError(passwordInput, error);
+    if (error!) showError(passwordInput, error);
   });
   passwordInput.addEventListener("focus", () => clearError(passwordInput));
 }
