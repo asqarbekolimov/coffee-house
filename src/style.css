@@ -1253,3 +1253,115 @@ option:hover {
   flex-direction: column;
   gap: 4px;
 }
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(64, 63, 61, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal_content {
+  position: relative;
+  max-width: 885px;
+  background-color: var(--bg-body);
+  padding: 16px;
+  border-radius: 20px;
+  width: 100%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal_close {
+  position: absolute;
+  top: -50px;
+  right: 0px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 40px;
+  border: 1px solid var(--bg-body);
+  cursor: pointer;
+  color: var(--bg-body);
+  transition: background-color 0.3s ease;
+  font-size: 25px;
+}
+
+.modal_info {
+  display: flex;
+  gap: 20px;
+}
+
+.modal_info img {
+  width: 310px;
+  height: 310px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.modal_info-cont {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modal_heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal_loading,
+.modal_error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  font-size: 18px;
+  color: var(--text-dark);
+}
+
+.modal_error {
+  color: #dc2626;
+  text-align: center;
+}
+
+.modal .tab_list {
+  justify-content: flex-start;
+}
+
+.modal_sizes,
+.modal_additives {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.total_item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add_to_cart {
+  padding: 12px 53px;
+  border-radius: 100px;
+  border: 1px solid var(--border-dark);
+  cursor: pointer;
+  background-color: transparent;
+  transition: all 0.3s ease, all 0.3s ease;
+}
+
+.add_to_cart:hover {
+  background-color: var(--bg-container);
+  color: var(--text-light);
+}

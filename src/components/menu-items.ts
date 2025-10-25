@@ -1,5 +1,6 @@
 import { API_URL } from "../lib/constants";
 import type { CategoryType, IProductItem } from "../types";
+import { openMenuModal } from "./modal";
 
 let isLoading = true;
 let menuProducts: IProductItem[] = [];
@@ -40,7 +41,7 @@ export function menuItems(menuElement: HTMLElement): void {
   function renderMenu(): void {
     const renderProducts = menuProducts.slice(0, visibleCount).map(
       (product) => `
-        <div class="menu_item">
+        <div class="menu_item" data-id="${product.id}">
           <div class="menu_item-img-wrapper">
             <img
               class="menu_item-img"
@@ -119,6 +120,16 @@ export function menuItems(menuElement: HTMLElement): void {
         </div>
       </div>
     `;
+
+    const menuItem = document.querySelectorAll<HTMLElement>(".menu_item");
+    menuItem.forEach((item) => {
+      item.onclick = (): void => {
+        const id = item.getAttribute("data-id");
+        if (id !== null && id.length > 0) {
+          void openMenuModal(id);
+        }
+      };
+    });
 
     // Load More tugmasi uchun event
     const loadBtn = menuElement.querySelector<HTMLElement>(".load_more_btn");
