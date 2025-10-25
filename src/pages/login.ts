@@ -1,6 +1,8 @@
 import "../style.css";
 import { footerElement } from "../components/footer";
 import { headerElement } from "../components/header";
+import type { ILoginFormData } from "../types";
+import { API_URL } from "../lib/constants";
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
   <header></header>
@@ -46,6 +48,55 @@ footerElement(footerEl);
 const loginForm = document.getElementById("login_form") as HTMLFormElement;
 const loginInput = loginForm.querySelector<HTMLInputElement>("#login");
 const passwordInput = loginForm.querySelector<HTMLInputElement>("#password");
+const loginButton = document.querySelector<HTMLButtonElement>(".login_btn");
+
+async function loginUser(data: ILoginFormData): Promise<void> {
+  if (loginButton !== null) {
+    loginButton.disabled = true;
+    loginButton.textContent = "Loading...";
+  }
+
+  try {
+    const response = await fetch(`${API_URL}/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ ...data }),
+    });
+
+    if (!response.ok) {
+      const errorData = (await response.json()) as { error?: string };
+      showError(loginInput!, errorData?.error ?? "Incorrect login or password");
+      showError(
+        passwordInput!,
+        errorData?.error ?? "Incorrect login or password"
+      );
+
+      console.log(errorData);
+
+      if (loginButton !== null) {
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign In";
+      }
+      return;
+    }
+
+    const result = (await response.json()) as {
+      token?: string;
+      user?: unknown;
+    };
+    console.log("Login successful:", result);
+    window.location.href = "/menu";
+  } catch (error) {
+    console.error("Error during login:", error);
+
+    if (loginButton !== null) {
+      loginButton.disabled = false;
+      loginButton.textContent = "Sign In";
+    }
+  }
+}
 
 function showError(
   input: HTMLInputElement | HTMLSelectElement,
@@ -105,7 +156,6 @@ loginForm.addEventListener("submit", (event) => {
 
   let isValid = true;
 
-  // Validate login
   if (loginInput) {
     const error = validateLogin(loginInput.value);
     if (error !== null) {
@@ -114,7 +164,6 @@ loginForm.addEventListener("submit", (event) => {
     }
   }
 
-  // Validate password
   if (passwordInput) {
     const error = validatePassword(passwordInput.value);
     if (error !== null) {
@@ -126,7 +175,7 @@ loginForm.addEventListener("submit", (event) => {
   if (isValid) {
     const formData = new FormData(loginForm);
     const data = Object.fromEntries(formData.entries());
-    console.log("Login successful:", data);
+    void loginUser(data as { login: string; password: string });
     loginForm.reset();
   }
 });

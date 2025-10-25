@@ -18,3 +18,8 @@ export interface IRegisterFormData {
   paymentMethod: "cash" | "card";
   street: string;
 }
+
+export interface ILoginFormData {
+  login: string;
+  password: string;
+}
