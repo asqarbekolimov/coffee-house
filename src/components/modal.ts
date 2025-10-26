@@ -37,6 +37,12 @@ export async function openMenuModal(id: string): Promise<void> {
     }
   });
 
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      modalRemove();
+    }
+  });
+
   try {
     const { data } = await fetchProductDetails(selectedProductId);
     console.log("Product data:", data);
