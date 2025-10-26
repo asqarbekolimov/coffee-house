@@ -306,7 +306,6 @@ async function submitForm(data: IRegisterFormData): Promise<void> {
 
     if (!response.ok) {
       const errorData = (await response.json()) as ApiErrorResponse;
-      console.log(errorData);
       alert(errorData.error);
 
       if (Array.isArray(errorData.message)) {
@@ -348,11 +347,8 @@ async function submitForm(data: IRegisterFormData): Promise<void> {
             }
           }
         });
-      } else {
-        console.error("Registration failed:", errorData);
       }
 
-      // Re-enable submit button on error
       if (registerButton) {
         registerButton.disabled = false;
         registerButton.textContent = "Registration";
@@ -360,13 +356,9 @@ async function submitForm(data: IRegisterFormData): Promise<void> {
       return;
     }
 
-    const result = (await response.json()) as { message: string };
-    console.log("Registration successful:", result);
+    await response.json();
     window.location.href = "/login";
-  } catch (error) {
-    console.error("Registration failed:", error);
-
-    // Re-enable submit button on error
+  } catch {
     if (registerButton) {
       registerButton.disabled = false;
       registerButton.textContent = "Registration";

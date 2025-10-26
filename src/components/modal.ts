@@ -45,7 +45,6 @@ export async function openMenuModal(id: string): Promise<void> {
 
   try {
     const { data } = await fetchProductDetails(selectedProductId);
-    console.log("Product data:", data);
 
     modalElement.innerHTML = `
       <div class="modal_content">

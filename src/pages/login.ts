@@ -74,8 +74,6 @@ async function loginUser(data: ILoginFormData): Promise<void> {
         errorData?.error ?? "Incorrect login or password"
       );
 
-      console.log(errorData);
-
       if (loginButton !== null) {
         loginButton.disabled = false;
         loginButton.textContent = "Sign In";
@@ -103,15 +101,11 @@ async function loginUser(data: ILoginFormData): Promise<void> {
       result.data.access_token.length > 0
     ) {
       saveToken(result.data.access_token);
-
-      const userProfile = await getUserProfile(result.data.access_token);
-      console.log("User profile:", userProfile);
+      await getUserProfile(result.data.access_token);
     }
 
     window.location.href = "/menu";
-  } catch (error) {
-    console.error("Error during login:", error);
-
+  } catch {
     if (loginButton !== null) {
       loginButton.disabled = false;
       loginButton.textContent = "Sign In";
