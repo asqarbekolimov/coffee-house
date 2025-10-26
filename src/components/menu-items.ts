@@ -39,7 +39,6 @@ export function menuItems(menuElement: HTMLElement): void {
   }
 
   const isRegistered = localStorage.getItem("authToken") !== null;
-  console.log(isRegistered);
 
   function renderMenu(): void {
     const renderProducts = menuProducts.slice(0, visibleCount).map(

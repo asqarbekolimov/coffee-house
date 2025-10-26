@@ -1415,3 +1415,9 @@ option:hover {
   display: flex;
   align-items: center;
 }
+
+.empty_title {
+  text-align: center;
+  opacity: 0.5;
+  font-style: italic;
+}

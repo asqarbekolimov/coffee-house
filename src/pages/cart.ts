@@ -2,6 +2,8 @@ import "../style.css";
 import { footerElement } from "../components/footer";
 import { headerElement } from "../components/header";
 
+const isRegistered = localStorage.getItem("authToken") !== null;
+
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
   <header></header>
 
@@ -9,6 +11,15 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
     <section class="cart">
       <div class="container">
         <h2 class="heading-2 cart_title">Cart</h2>
+
+        ${
+          isRegistered
+            ? `
+          <h1 class="heading-1 accent empty_title">Your Cart is Empty</h1>
+          `
+            : ``
+        }
+
         <div class="cart_total-container">
           <h3 class="heading-3 cart_item_title">Total:</h3>
           
@@ -16,12 +27,23 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
         </div>
 
         <div class="button-group">
+        ${
+          isRegistered
+            ? `
+          <a href="menu.html">
+            <button class="login_btn link-button">Go back shopping</button>
+          </a>
+          `
+            : `
           <a href="login.html">
             <button class="login_btn link-button">Sign In</button>
           </a>
           <a href="register.html">
             <button class="login_btn link-button">Registration</button>
           </a>
+          
+          `
+        }
         </div>
       </div>
     </section>
