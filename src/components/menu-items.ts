@@ -38,6 +38,9 @@ export function menuItems(menuElement: HTMLElement): void {
     }
   }
 
+  const isRegistered = localStorage.getItem("authToken") !== null;
+  console.log(isRegistered);
+
   function renderMenu(): void {
     const renderProducts = menuProducts.slice(0, visibleCount).map(
       (product) => `
@@ -49,12 +52,25 @@ export function menuItems(menuElement: HTMLElement): void {
               alt="${product.name}"
             />
           </div>
+
           <div class="menu_item-text">
             <h3 class="heading-3">${product.name}</h3>
             <p class="body-medium">
               ${product.description}
             </p>
-            <div class="heading-3 cost">$${product.price}</div>
+
+            <div class="cost">
+              <div class="heading-3">$${product.price}</div>
+
+              ${
+                isRegistered
+                  ? `
+                
+                <div class="discount-price heading-3">$${product.discountPrice}</div>
+                `
+                  : ""
+              }
+            </div>
           </div>
         </div>
       `

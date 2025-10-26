@@ -3,6 +3,7 @@ import { footerElement } from "../components/footer";
 import { headerElement } from "../components/header";
 import type { ILoginFormData } from "../types";
 import { API_URL } from "../lib/constants";
+import { saveToken, getUserProfile } from "../lib/auth";
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
   <header></header>
@@ -83,10 +84,30 @@ async function loginUser(data: ILoginFormData): Promise<void> {
     }
 
     const result = (await response.json()) as {
-      token?: string;
-      user?: unknown;
+      data?: {
+        access_token?: string;
+        user?: {
+          id: number;
+          login: string;
+          city: string;
+          street: string;
+          houseNumber: number;
+          paymentMethod: string;
+          createdAt: string;
+        };
+      };
     };
-    console.log("Login successful:", result);
+
+    if (
+      result.data?.access_token !== undefined &&
+      result.data.access_token.length > 0
+    ) {
+      saveToken(result.data.access_token);
+
+      const userProfile = await getUserProfile(result.data.access_token);
+      console.log("User profile:", userProfile);
+    }
+
     window.location.href = "/menu";
   } catch (error) {
     console.error("Error during login:", error);
