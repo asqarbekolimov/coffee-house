@@ -1365,3 +1365,15 @@ option:hover {
   background-color: var(--bg-container);
   color: var(--text-light);
 }
+
+.nav_right_section {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.cart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
