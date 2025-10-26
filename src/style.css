@@ -1377,3 +1377,27 @@ option:hover {
   align-items: center;
   gap: 8px;
 }
+
+.cart .container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cart_title {
+  text-align: center;
+}
+
+.cart_total-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.button-group {
+  display: flex;
+  gap: 40px;
+  align-self: center;
+}

@@ -22,7 +22,7 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
             <input class="login_input" type="password" id="password" name="password" placeholder="Placeholder" required />
             <span class="error-message"></span>
           </div>
-          <button class="login_btn" type="submit">Sign In</button>
+          <button class="login_btn link-button" type="submit">Sign In</button>
         </form>
       </div>
     </section>
