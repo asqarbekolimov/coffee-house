@@ -11,7 +11,8 @@
     "format": "prettier --check \"**/*.{js, ts, jsx, tsx, json, md}\"",
     "format:fix": "prettier --write \"**/*.{js, ts, jsx, tsx, json, md}\"",
     "preview": "vite preview",
-    "prepare": "husky"
+    "pc": "yarn lint --fix && yarn format",
+    "prepare": "husky install"
   },
   "husky": {
     "hooks": {
