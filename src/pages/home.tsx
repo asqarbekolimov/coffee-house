@@ -1,4 +1,4 @@
-import { HeroSection } from "@/components/sections";
+import { AboutSection, HeroSection } from "@/components/sections";
 import { HeaderComponent } from "@/components/ui";
 import type { INavItem } from "@/types";
 
@@ -8,6 +8,7 @@ const HomePage = () => {
       <HeaderComponent navItems={headerLinks} />
       <main>
         <HeroSection />
+        <AboutSection />
       </main>
     </>
   );
